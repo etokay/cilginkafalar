@@ -63,14 +63,18 @@ Web'de `?ekran=S08` gibi bir parametreyle doğrudan bir ekrana açılır (S02–
 
 Katılım ekranında `DOLU66`, `BASLAD`, `ESKI99` kodları hata durumlarını gösterir.
 
-## Web yayını (cilginkafalar.io)
+## Web yayını (staging + canlı)
+
+Canlı: `cilginkafalar.io` · Test: `staging.cilginkafalar.io`  
+Ayrıntılı adımlar: [`docs/deploy-web.md`](docs/deploy-web.md).
 
 ```bash
 cd apps/mobile
-./tool/build_web.sh   # derler; main.dart.js her yayında içerik özetli yeni ad alır (önbellek kırma)
+./tool/build_web.sh staging      # test sitesi — canlıyı bozmaz
+./tool/build_web.sh production   # canlı (bilerek)
 ```
 
-`build/web` klasörü Hostinger'daki `cilginkafalar.io` sitesinin `public_html` dizinine yüklenir. `web/.htaccess` önbellek ve wasm türü ayarlarını içerir.
+Çıktı `dist/web-staging/` veya `dist/web-production/` (+ zip). Hostinger’a **elle** yüklenir; Git push tek başına canlıyı güncellemez. Staging derlemesinde uygulama içinde turuncu **STAGING** şeridi görünür. `web/.htaccess` önbellek ve wasm ayarlarını içerir.
 
 ## Fontlar
 
