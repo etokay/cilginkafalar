@@ -212,19 +212,26 @@ class _GameShellState extends State<GameShell> {
         Positioned.fill(child: GameWidget(game: sky)),
         Positioned.fill(
           child: SafeArea(
-            child: Padding(
-              // Oda ekranında klavye kenardan kenara uzansın diye yan boşluk dar; ekran kendi içeriğine boşluk verir.
-              padding: EdgeInsets.fromLTRB(g.screen == Scr.room ? 6 : 20, 4, g.screen == Scr.room ? 6 : 20, 12),
-              child: AnimatedSwitcher(
-                duration: Duration(milliseconds: reduce ? 1 : 320),
-                switchInCurve: Curves.easeOutBack,
-                switchOutCurve: Curves.easeIn,
-                transitionBuilder: (c, a) => FadeTransition(
-                  opacity: a,
-                  child: ScaleTransition(scale: Tween(begin: .94, end: 1.0).animate(a), child: c),
+            child: Column(
+              children: [
+                if (kStaging) const _StagingStrip(),
+                Expanded(
+                  child: Padding(
+                    // Oda ekranında klavye kenardan kenara uzansın diye yan boşluk dar; ekran kendi içeriğine boşluk verir.
+                    padding: EdgeInsets.fromLTRB(g.screen == Scr.room ? 6 : 20, 4, g.screen == Scr.room ? 6 : 20, 12),
+                    child: AnimatedSwitcher(
+                      duration: Duration(milliseconds: reduce ? 1 : 320),
+                      switchInCurve: Curves.easeOutBack,
+                      switchOutCurve: Curves.easeIn,
+                      transitionBuilder: (c, a) => FadeTransition(
+                        opacity: a,
+                        child: ScaleTransition(scale: Tween(begin: .94, end: 1.0).animate(a), child: c),
+                      ),
+                      child: KeyedSubtree(key: key, child: _screen(g)),
+                    ),
+                  ),
                 ),
-                child: KeyedSubtree(key: key, child: _screen(g)),
-              ),
+              ],
             ),
           ),
         ),
@@ -268,4 +275,27 @@ class _GameShellState extends State<GameShell> {
       ]),
     );
   }
+}
+
+/// Staging derlemesinde canlı siteyle karışmasın diye sabit şerit.
+class _StagingStrip extends StatelessWidget {
+  const _StagingStrip();
+  @override
+  Widget build(BuildContext context) => Semantics(
+        label: 'Staging test ortamı',
+        child: Container(
+          width: double.infinity,
+          margin: const EdgeInsets.fromLTRB(12, 0, 12, 4),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          decoration: BoxDecoration(
+            color: K.orange,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Text(
+            'STAGING · test ortamı · canlı değil',
+            textAlign: TextAlign.center,
+            style: T.body(12, color: K.ink, w: 800),
+          ),
+        ),
+      );
 }

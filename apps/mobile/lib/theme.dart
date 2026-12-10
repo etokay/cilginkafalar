@@ -52,6 +52,12 @@ ThemeData buildTheme() => ThemeData(
       highlightColor: Colors.transparent,
     );
 
-/// Derleme sürümü (tool/build_web.sh git kısa özetini --dart-define=SURUM ile verir).
+/// Derleme sürümü / ortam (tool/build_web.sh --dart-define ile verir).
 const kSurum = String.fromEnvironment('SURUM', defaultValue: 'yerel');
-const kSurumEtiketi = 'Sürüm 0.1 · $kSurum';
+const kOrtam = String.fromEnvironment('ORTAM', defaultValue: 'yerel');
+const kStaging = kOrtam == 'staging';
+const kSurumEtiketi = kStaging
+    ? 'STAGING · 0.1 · $kSurum'
+    : kOrtam == 'production'
+        ? 'Sürüm 0.1 · $kSurum'
+        : 'Sürüm 0.1 · $kSurum (yerel)';
